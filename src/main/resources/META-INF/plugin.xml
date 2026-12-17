@@ -1,0 +1,29 @@
+<idea-plugin>
+    <id>lab.molecules.viewer</id>
+    <name>Protein and Molecule Viewer</name>
+    <vendor url="https://github.com/automaton-revenue/molecule-viewer-jetbrains">automaton-revenue</vendor>
+    <description><![CDATA[
+    <p>See PDB, mmCIF, SDF and MOL2 files in 3D inside the IDE. Also PDBQT, PQR, GRO, XYZ (extended and Tinker too) and crystal CIF; .gz files open directly.</p>
+    <ul>
+    <li><b>Proteins, DNA and RNA as cartoons,</b> ligands as ball and stick; also sticks and spheres. Water and hydrogens can be hidden. Colour by chain, element, helix and strand, B value or position.</li>
+    <li><b>The sequence of every chain</b> as text to copy, with changed residues, the places where the chain is interrupted, and the number of base pairs.</li>
+    <li><b>Predicted structures</b> start in the confidence colours (pLDDT).</li>
+    <li><b>SDF and MOL2 collections as a table:</b> every molecule with its properties, to sort, search and click through.</li>
+    <li><b>Click an atom</b> to see its residue, position, B value and bonds, and the distance to the atom picked before.</li>
+    <li><b>Models and trajectories:</b> step through NMR models and frames of GRO and XYZ files.</li>
+    <li><b>Errors with their line:</b> missing atoms, unreadable coordinates, bonds to atoms that are not there.</li>
+    </ul>
+    <p>When a file is written again, by a script for example, the view follows. Read-only: your files are never changed, and nothing is sent anywhere.</p>
+    <p>Limits: loads the first 300,000 atoms and says so. Bonds in PDB, mmCIF, GRO and XYZ follow from distances and CONECT lines (Tinker files name theirs). Helices and strands are estimated when the file names none. No binary formats (BinaryCIF, MMTF, XTC, DCD) and no symmetry copies. Written by an AI (Claude).</p>
+    ]]></description>
+    <change-notes><![CDATA[First version: 3D view, table of atoms or molecules, checks with line numbers.]]></change-notes>
+    <depends>com.intellij.modules.platform</depends>
+    <!-- in Rider .pdb means debug symbols -->
+    <incompatible-with>com.intellij.modules.rider</incompatible-with>
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- not .ent, which the IDE itself uses for XML entities, and not .sd (Vespa): MolEditorProvider takes such files when they hold atoms -->
+        <fileType name="Molecular structure" implementationClass="lab.molecules.ide.MolFileType" fieldName="INSTANCE" extensions="pdb;pdbqt;pqr;cif;mmcif;mcif;sdf;mol;mol2;gro;xyz"/>
+        <fileType name="Molecular structure, compressed" implementationClass="lab.molecules.ide.CompressedFileType" fieldName="INSTANCE" patterns="*.pdb.gz;*.ent.gz;*.cif.gz;*.sdf.gz;*.mol2.gz;*.gro.gz;*.xyz.gz"/>
+        <fileEditorProvider implementation="lab.molecules.ide.MolEditorProvider"/>
+    </extensions>
+</idea-plugin>
