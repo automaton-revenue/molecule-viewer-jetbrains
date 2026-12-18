@@ -313,4 +313,32 @@ public class MolParserTest {
         assertEquals(6f, s.frames.get(1).atoms.get(0).z, 0);
         assertTrue(read("a.xyz", "1\nAtoms. Timestep: 0\n1 0 0 0\n").info.get(0).contains("atom types"));
     }
+
+    private static String pdbAtom(int serial, String name, String res, int seq, double x, String element) {
+        return String.format(java.util.Locale.ROOT, "ATOM  %5d  %-3s %3s A%4d    %8.3f%8.3f%8.3f  1.00 10.00          %2s\n", serial, name, res, seq, x, 0.0, 0.0, element);
+    }
+
+    private static int bonds(String text) throws IOException { return Bonds.of(read("a.pdb", text).frames.get(0)).size(); }
+
+    /** 4HHB (1984): CG-CD of a lysine is 2.27 long, NE-CZ of an arginine 2.97, and in a histidine CD2 and CE1 are 1.97 apart without a bond. */
+    @Test public void namesDecideInsideUsualResidues() throws IOException {
+        assertEquals(1, bonds(pdbAtom(1, "CG", "LYS", 8, 0, "C") + pdbAtom(2, "CD", "LYS", 8, 2.27, "C")));
+        assertEquals(1, bonds(pdbAtom(1, "NE", "ARG", 8, 0, "N") + pdbAtom(2, "CZ", "ARG", 8, 2.97, "C")));
+        assertEquals(0, bonds(pdbAtom(1, "CD2", "HIS", 8, 0, "C") + pdbAtom(2, "CE1", "HIS", 8, 1.9, "C")));
+        assertEquals("a molecule cut at the edge of the box", 0, bonds(pdbAtom(1, "CG", "LYS", 8, 0, "C") + pdbAtom(2, "CD", "LYS", 8, 79, "C")));
+        assertEquals("names we do not know: by distance", 1, bonds(pdbAtom(1, "C", "LYS", 8, 0, "C") + pdbAtom(2, "OT1", "LYS", 8, 1.25, "O")));
+        assertEquals("a ligand: by distance", 0, bonds(pdbAtom(1, "CG", "XYZ", 8, 0, "C") + pdbAtom(2, "CD", "XYZ", 8, 2.27, "C")));
+    }
+
+    @Test public void neighboursInTheChain() throws IOException {
+        assertEquals(1, bonds(pdbAtom(1, "C", "LYS", 8, 0, "C") + pdbAtom(2, "N", "GLY", 9, 2.2, "N")));
+        assertEquals(0, bonds(pdbAtom(1, "C", "LYS", 8, 0, "C") + pdbAtom(2, "CA", "GLY", 9, 1.7, "C")));
+        assertEquals(0, bonds(pdbAtom(1, "O", "LYS", 8, 0, "O") + pdbAtom(2, "CD", "ARG", 48, 1.4, "C")));
+        assertEquals("cross-link between side chains stays", 1, bonds(pdbAtom(1, "NZ", "LYS", 8, 0, "N") + pdbAtom(2, "CG", "ASN", 48, 1.35, "C")));
+    }
+
+    @Test public void phosphatesAreNotBoundToEachOther() throws IOException {
+        assertEquals(0, bonds(pdbAtom(1, "PA", "ATP", 1, 0, "P") + pdbAtom(2, "PB", "ATP", 1, 2.58, "P")));
+        assertEquals(1, bonds(pdbAtom(1, "P1", "XYZ", 1, 0, "P") + pdbAtom(2, "P2", "XYZ", 1, 2.2, "P")));
+    }
 }

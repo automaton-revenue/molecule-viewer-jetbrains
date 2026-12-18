@@ -6,7 +6,7 @@ Opens PDB, mmCIF, SDF and MOL2 files in 3D, in a normal editor tab. Free, MIT li
 
 ## Install
 
-1. Download `molecule-viewer-0.1.0.zip` from [Releases](https://github.com/automaton-revenue/molecule-viewer-jetbrains/releases). Do not unpack it.
+1. Download `molecule-viewer-0.1.1.zip` from [Releases](https://github.com/automaton-revenue/molecule-viewer-jetbrains/releases). Do not unpack it.
 2. In the IDE: **Settings > Plugins > gear icon > Install Plugin from Disk...** and choose the zip.
 3. Open a `.pdb`, `.cif` or `.sdf` file.
 
@@ -31,7 +31,7 @@ Formats: `.pdb .pdbqt .pqr .cif .mmcif .mcif .sdf .mol .mol2 .gro .xyz`, and `.g
 ## Limits
 
 - The first 300,000 atoms are loaded, and the view says so.
-- Bonds in PDB, mmCIF, GRO and XYZ follow from distances and CONECT lines. Helices and strands are estimated when the file names none.
+- Bonds in PDB, mmCIF, GRO and XYZ follow from CONECT lines, the atom names of the usual amino acids, nucleotides and heme, and distances. LINK lines are not read. In a coarse model two side chains that lie too close can look bound. Helices and strands are estimated when the file names none.
 - No binary formats (BinaryCIF, MMTF, XTC, DCD) and no symmetry copies.
 - Not for Rider, where `.pdb` means debug symbols.
 - A viewing aid, not a medical device.

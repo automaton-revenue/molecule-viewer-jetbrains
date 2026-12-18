@@ -22,11 +22,18 @@ public final class Polymer {
 
     /** Simulation programs mark the ends of a chain: NALA, CALA, DA5, U3. */
     private static Character find(String res) {
+        Character c = amino(res);
+        return c != null ? c : base(res);
+    }
+
+    static Character amino(String res) {
         Character c = AMINO.get(res);
-        if (c == null) c = BASE.get(res);
-        if (c == null && res.length() == 4 && (res.charAt(0) == 'N' || res.charAt(0) == 'C')) c = AMINO.get(res.substring(1));
-        if (c == null && res.length() > 1 && (res.endsWith("5") || res.endsWith("3"))) c = BASE.get(res.substring(0, res.length() - 1));
-        return c;
+        return c == null && res.length() == 4 && (res.charAt(0) == 'N' || res.charAt(0) == 'C') ? AMINO.get(res.substring(1)) : c;
+    }
+
+    static Character base(String res) {
+        Character c = BASE.get(res);
+        return c == null && res.length() > 1 && (res.endsWith("5") || res.endsWith("3")) ? BASE.get(res.substring(0, res.length() - 1)) : c;
     }
 
     public static boolean isPolymer(String res) { return find(res) != null; }

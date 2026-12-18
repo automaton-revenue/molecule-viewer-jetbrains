@@ -16,7 +16,7 @@
     <p>When a file is written again, by a script for example, the view follows. Read-only: your files are never changed, and nothing is sent anywhere.</p>
     <p>Limits: loads the first 300,000 atoms and says so. Bonds in PDB, mmCIF, GRO and XYZ follow from distances and CONECT lines (Tinker files name theirs). Helices and strands are estimated when the file names none. No binary formats (BinaryCIF, MMTF, XTC, DCD) and no symmetry copies. Written by an AI (Claude).</p>
     ]]></description>
-    <change-notes><![CDATA[First version: 3D view, table of atoms or molecules, checks with line numbers.]]></change-notes>
+    <change-notes><![CDATA[0.1.1: distorted entries such as 4HHB lost side-chain bonds or got false ones; the atom names of the usual residues now decide. No false bond between the phosphorus atoms of ATP.<br>0.1.0: first version. 3D view, table of atoms or molecules, checks with line numbers.]]></change-notes>
     <depends>com.intellij.modules.platform</depends>
     <!-- in Rider .pdb means debug symbols -->
     <incompatible-with>com.intellij.modules.rider</incompatible-with>

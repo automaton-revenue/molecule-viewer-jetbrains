@@ -95,7 +95,7 @@ public final class Describe {
             Atom o = f.atoms.get(x.a() == i ? x.b() : x.a());
             to.add(String.format(Locale.ROOT, "  %s%s, %.2f angstrom", label(o), x.order() == 2 ? ", double" : x.order() == 3 ? ", triple" : x.order() == 4 ? ", aromatic" : "", a.distance(o)));
         }
-        if (!to.isEmpty()) b.append(f.bondsFromFile ? "\nBonds in the file:\n" : "\nBonds (by distance or CONECT):\n").append(String.join("\n", to));
+        if (!to.isEmpty()) b.append(f.bondsFromFile ? "\nBonds in the file:\n" : "\nBonds (by distance, usual residue or CONECT):\n").append(String.join("\n", to));
         if (before >= 0 && before != i && before < f.atoms.size())
             b.append(String.format(Locale.ROOT, "\n\nDistance to the atom picked before (%s): %.3f angstrom", label(f.atoms.get(before)), a.distance(f.atoms.get(before))));
         return b.toString();
